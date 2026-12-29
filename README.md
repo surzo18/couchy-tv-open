@@ -1,14 +1,33 @@
 # Couchy TV Open
 
-A remote-first home screen for Android TV and Google TV: animated backgrounds, your apps and media, small everyday widgets, and two local minigames.
+Turn an Android TV or Google TV into a home screen you can navigate with a remote. Launch a favorite app, pick up a Jellyfin episode or change the background without opening a settings panel.
 
-This independently maintained edition builds on [Couchy Launcher](https://github.com/conreo/couchy-launcher). It ships **three original 4K abstract video loops**, procedural sound effects, and no personal photos, commercial soundtrack packs or publisher feed presets.
+**[Download the APK](https://github.com/surzo18/couchy-tv-open/releases/latest)** · [Install](#install) · [Gallery](docs/GALLERY.md) · [User guide](docs/USER-GUIDE.md) · [Build and tests](docs/TESTING.md)
 
 ![Couchy TV Open home with an original abstract background](docs/screenshots/home-aurora.png)
 
 *Example setup: seven installed apps, optional news and weather, a memory card, and Now playing. [Screenshot details](docs/GALLERY.md).*
 
-[Download](https://github.com/surzo18/couchy-tv-open/releases/latest) · [User guide](docs/USER-GUIDE.md) · [Feature reference](docs/FEATURES.md) · [Build and tests](docs/TESTING.md) · [Licenses](LICENSING.md)
+## About this edition
+
+I maintain Couchy TV Open as an independent edition of [Couchy Launcher](https://github.com/conreo/couchy-launcher). It has a separate application ID, three original 4K video loops and procedural sound effects. Personal photos, commercial soundtrack packs and publisher feed presets are excluded.
+
+Two decisions shape the experience on a TV:
+
+- **Wallpaper playback.** Rotation uses a single video decoder during transitions and bounded buffering. The timer follows the launcher lifecycle. [Release notes](CHANGELOG.md)
+- **Local configuration.** Settings and imported media stay on the device. Jellyfin connects to the server you choose. Its TV client handles video playback. [Architecture](docs/ARCHITECTURE.md)
+
+```mermaid
+flowchart LR
+    Remote[TV remote] --> Home[Compose home screen]
+    Home --> Apps[Installed apps]
+    Home --> Media[Local media]
+    Home --> Link[Jellyfin integration]
+    Link --> Server[Jellyfin server]
+    Link --> Player[Jellyfin TV client]
+```
+
+[Feature reference](docs/FEATURES.md) · [Edition profiles](docs/DISTRIBUTIONS.md) · [Licenses](LICENSING.md)
 
 ## What you can do
 
@@ -23,7 +42,7 @@ This independently maintained edition builds on [Couchy Launcher](https://github
 | New releases | Choose optional series and cinema sources, then browse dates, artwork, descriptions, available ratings and trailer links. All sources start disabled; coverage and provider terms vary. |
 | Memories | Import photos/video, organize albums, edit captions, select screensaver albums and enable occasional memory cards. No personal albums included. |
 | Games | Road crossing and side-view scooter games with local progress, unlocks, challenges, increasing difficulty and original synthesized sound effects. |
-| Setup and help | Eight-step onboarding, Slovak/basic English, topic-based help, settings, bounded diagnostics and offline license notices. |
+| Setup and help | Eight-step onboarding, Slovak and English, topic-based help, settings, bounded diagnostics and offline license notices. |
 
 ## Gallery
 
@@ -62,7 +81,7 @@ The UI supports Slovak and English, including game menus and dynamic counts. Use
 ## Install
 
 1. Download the signed APK and checksums from [Releases](https://github.com/surzo18/couchy-tv-open/releases). See [release verification](RELEASE.md).
-2. Sideload through your preferred installer, or run `adb -s YOUR_DEVICE install -r Couchy-TV-Open-1.2.0.apk`. Use an explicit device identifier.
+2. Sideload through your preferred installer, or run `adb -s YOUR_DEVICE install -r PATH_TO_DOWNLOADED_APK`. Replace both placeholders with the device serial and the path to the APK you just downloaded.
 3. Open **Couchy TV Open** and finish the wizard. Optional steps can be skipped. Choose a city and your own feeds/media only if wanted.
 4. Enable the optional Home accessibility service or select the default Home app where the TV supports it. Notification access is optional for external-player controls.
 
