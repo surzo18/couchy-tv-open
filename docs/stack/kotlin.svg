@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="85" height="32" viewBox="0 0 85 32" role="img" aria-labelledby="name">
+<title id="name">Kotlin</title>
+<desc>Icon from Simple Icons 13.21.0 (https://github.com/simple-icons/simple-icons)</desc>
+<rect x=".5" y=".5" width="84" height="31" rx="8" fill="#102337" stroke="#30485f"/>
+<path fill="#C191FF" transform="translate(10 7) scale(.75)" d="M24 24H0V0h24L12 12Z"/>
+<text x="35" y="21" font-family="Segoe UI,Arial,sans-serif" font-weight="600" font-size="13" fill="#f3f8fd">Kotlin</text>
+</svg>

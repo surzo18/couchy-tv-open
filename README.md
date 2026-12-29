@@ -1,5 +1,7 @@
 # Couchy TV Open
 
+<p><img src="./docs/stack/kotlin.svg" alt="Kotlin" height="32"> <img src="./docs/stack/android.svg" alt="Android TV" height="32"> <img src="./docs/stack/jetpackcompose.svg" alt="Jetpack Compose" height="32"> <img src="./docs/stack/jellyfin.svg" alt="Jellyfin" height="32"> <img src="./docs/stack/gradle.svg" alt="Gradle" height="32"></p>
+
 Turn an Android TV or Google TV into a home screen you can navigate with a remote. Launch a favorite app, pick up a Jellyfin episode or change the background without opening a settings panel.
 
 **[Download the APK](https://github.com/surzo18/couchy-tv-open/releases/latest)** · [Install](#install) · [Gallery](docs/GALLERY.md) · [User guide](docs/USER-GUIDE.md) · [Build and tests](docs/TESTING.md)
